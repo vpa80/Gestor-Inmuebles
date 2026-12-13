@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar inmueble</title>
+    <link rel="stylesheet" href="registrar.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="marca">
+            <img src="img/logo.png" alt="Logo VP" class="logo">
+            <h1>VP | Gestor Inmobiliario</h1>
+        </div>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="registrar.html">Registrar inmueble</a>
+            <a href="inmuebles.html">Consultar inmuebles</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2>Datos del inmueble</h2>
+
+        <form id="formularioVivienda">
+
+            <div class="campo">
+                <label for="titulo">Título del inmueble:</label>
+                <input type="text" id="titulo" required>
+            </div>
+
+            <div class="campo">
+                <label for="tipo">Tipo de inmueble:</label>
+                <select id="tipo" required>
+                    <option value="">Selecciona un inmueble</option>
+                    <option value="Piso">Piso</option>
+                    <option value="Apartamento">Apartamento</option>
+                    <option value="Local">Local</option>
+                    <option value="Trastero">Trastero</option>
+                    <option value="Garaje">Garaje</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Chalet/casa adosada">Chalet/casa adosada</option>
+                    <option value="Chalet/casa pareado">Chalet/casa pareado</option>
+                    <option value="Chalet/casa independiente">Chalet/casa independiente</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="localidad">Localidad:</label>
+                <input type="text" id="localidad" required>
+            </div>
+
+            <div class="campo">
+                <label for="operacion">Tipo de operación:</label>
+                <select id="operacion" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Venta">Venta</option>
+                    <option value="Alquiler">Alquiler</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="precio">Precio (€):</label>
+                <input type="number" id="precio" min="1" step="0.01" required>
+            </div>
+
+            <div class="campo">
+                <label for="superficie">Superficie (m²):</label>
+                <input type="number" id="superficie" min="1" step="0.01" required>
+            </div>
+
+            <div class="campo">
+                <label for="habitaciones">Número de habitaciones:</label>
+                <input type="number" id="habitaciones" min="0" required>
+            </div>
+
+            <div class="campo">
+                <label for="banos">Número de baños:</label>
+                <input type="number" id="banos" min="0" required>
+            </div>
+
+            <div class="campo">
+                <label for="estado">Estado:</label>
+                <select id="estado" required>
+                    <option value="">Selecciona el estado</option>
+                    <option value="Disponible">Disponible</option>
+                    <option value="Reservado">Reservado</option>
+                    <option value="Vendido">Vendido</option>
+                    <option value="Alquilado">Alquilado</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="fotografia">Fotografía del inmueble:</label>
+                <input type="file" id="fotografia" accept="image/*">
+                <p id="mensajeFotografia"></p>
+            </div>
+
+            <div class="campo descripcion">
+                <label for="descripcion">Descripción:</label>
+                <textarea id="descripcion" rows="3"></textarea>
+            </div>
+
+            <button type="submit">Registrar inmueble</button>
+
+            <p id="mensaje"></p>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>VP Inmobiliaria | Proyecto DAW &copy; 2026 Gestor Inmobiliario. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="registrar.js"></script>
+
+</body>
+
+</html>
