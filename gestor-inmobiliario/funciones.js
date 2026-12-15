@@ -1,3 +1,5 @@
+const API_URL = "http://localhost:8080/api/inmuebles";
+
 function formatoPrecio(precio) {
     return Number(precio).toLocaleString("es-ES", {
         useGrouping: "always"

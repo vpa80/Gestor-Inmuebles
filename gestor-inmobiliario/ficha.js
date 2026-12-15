@@ -4,7 +4,7 @@ let mensaje = document.getElementById("mensaje");
 let parametros = new URLSearchParams(window.location.search);
 let idInmueble = parametros.get("id");
 
-let direccionAPI = "http://localhost:8080/api/inmuebles";
+let direccionAPI = API_URL;
 
 // Obtener y mostrar el inmueble desde Spring Boot
 

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consultar inmuebles</title>
+    <link rel="stylesheet" href="inmuebles.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="marca">
+        <img src="img/logo.png" alt="Logo VP" class="logo" />
+        <h1>VP | Gestor Inmobiliario</h1>
+      </div>
+
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="registrar.html">Registrar inmueble</a>
+        <a href="inmuebles.html">Consultar inmuebles</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Buscar inmuebles</h2>
+
+      <label for="buscarInmueble"> Buscar por localidad: </label>
+
+      <input
+        type="text"
+        id="buscarInmueble"
+        list="localidades"
+        placeholder="Escribe o selecciona una ubicación..."
+      />
+
+      <datalist id="localidades"></datalist>
+
+      <div class="fila-filtros">
+        <div class="campo">
+          <label for="filtroOperacion">Tipo de operación:</label>
+          <select id="filtroOperacion">
+            <option value="">Todas</option>
+            <option value="Venta">Venta</option>
+            <option value="Alquiler">Alquiler</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="filtroTipo">Tipo de inmueble:</label>
+          <select id="filtroTipo">
+            <option value="">Todos</option>
+            <option value="Piso">Piso</option>
+            <option value="Apartamento">Apartamento</option>
+            <option value="Local">Local</option>
+            <option value="Trastero">Trastero</option>
+            <option value="Garaje">Garaje</option>
+            <option value="Villa">Villa</option>
+            <option value="Chalet/casa adosada">Chalet/casa adosada</option>
+            <option value="Chalet/casa pareado">Chalet/casa pareado</option>
+            <option value="Chalet/casa independiente">
+              Chalet/casa independiente
+            </option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="ordenPrecio">Ordenar por precio:</label>
+          <select id="ordenPrecio">
+            <option value="">Sin ordenar</option>
+            <option value="menor">Menor a mayor</option>
+            <option value="mayor">Mayor a menor</option>
+          </select>
+        </div>
+      </div>
+
+      <h2>Inmuebles registrados</h2>
+
+      <div id="listaViviendas"></div>
+
+      <p id="mensaje"></p>
+    </main>
+
+    <footer>
+      <p>
+        VP Inmobiliaria | Proyecto DAW &copy; 2026 Gestor Inmobiliario. Todos
+        los derechos reservados.
+      </p>
+    </footer>
+
+    <script src="funciones.js"></script>
+    <script src="inmuebles.js"></script>
+  </body>
+</html>

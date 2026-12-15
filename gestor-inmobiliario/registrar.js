@@ -7,6 +7,22 @@ let mensajeFotografia = document.getElementById("mensajeFotografia");
 let idEdicion = new URLSearchParams(window.location.search).get("id");
 let imagenActual = "";
 
+//Clase Inmueble
+    class Inmueble {
+        constructor(imagen) {
+            this.titulo = document.getElementById("titulo").value.trim();
+            this.tipo = document.getElementById("tipo").value;
+            this.localidad = document.getElementById("localidad").value.trim();
+            this.operacion = document.getElementById("operacion").value;
+            this.precio = Number(document.getElementById("precio").value);
+            this.superficie = Number(document.getElementById("superficie").value);
+            this.habitaciones = Number(document.getElementById("habitaciones").value);
+            this.banos = Number(document.getElementById("banos").value);
+            this.estado = document.getElementById("estado").value;
+            this.descripcion = document.getElementById("descripcion").value.trim();
+            this.imagen = imagen;
+        }
+    }
 // Convertir la fotografía a texto para enviarla a la API
 
 function leerFotografia(archivo) {
@@ -34,7 +50,7 @@ async function cargarInmueble() {
 
     try {
         let respuesta = await fetch(
-            "http://localhost:8080/api/inmuebles/" + idEdicion
+            API_URL + "/" + idEdicion
         );
 
         if (!respuesta.ok) {
@@ -107,25 +123,11 @@ formulario.addEventListener("submit", async function(event) {
             imagenActual = await leerFotografia(archivo);
         }
 
-        let inmueble = {
-            titulo: document.getElementById("titulo").value.trim(),
-            tipo: document.getElementById("tipo").value,
-            localidad: document.getElementById("localidad").value.trim(),
-            operacion: document.getElementById("operacion").value,
-            precio: Number(document.getElementById("precio").value),
-            superficie: Number(document.getElementById("superficie").value),
-            habitaciones: Number(
-                document.getElementById("habitaciones").value
-            ),
-            banos: Number(document.getElementById("banos").value),
-            estado: document.getElementById("estado").value,
-            descripcion: document.getElementById("descripcion").value.trim(),
-            imagen: imagenActual
-        };
-
+        let inmueble = new Inmueble(imagenActual);
+        
         let direccion = idEdicion
-            ? "http://localhost:8080/api/inmuebles/" + idEdicion
-            : "http://localhost:8080/api/inmuebles";
+            ? API_URL + "/" + idEdicion
+            : API_URL;
 
         let metodo = idEdicion ? "PUT" : "POST";
 

@@ -5,7 +5,7 @@ let filtroTipo = document.getElementById("filtroTipo");
 let ordenPrecio = document.getElementById("ordenPrecio");
 let mensaje = document.getElementById("mensaje");
 
-let direccionAPI = "http://localhost:8080/api/inmuebles";
+let direccionAPI = API_URL; 
 
 // Obtener los inmuebles desde Spring Boot
 
